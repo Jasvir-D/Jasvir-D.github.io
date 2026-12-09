@@ -1,0 +1,406 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Jasvir Singh | Cloud & Security Architect</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <canvas id="networkBg"></canvas>
+
+  <header class="navbar">
+    <div class="brand">
+      <span class="brand-name">JASVIR SINGH</span>
+      <span class="brand-role">Cloud &amp; Security Architect</span>
+    </div>
+    <nav>
+      <a href="#terminal-section">CLI Shell</a>
+      <a href="#capabilities">Capabilities</a>
+      <a href="#projects">Architecture</a>
+      <a href="#credentials">Credentials</a>
+      <a href="#contact" class="btn-nav">Connect</a>
+    </nav>
+  </header>
+
+  <main>
+    <!-- SHEET 1: HERO & INTERACTIVE CLI -->
+    <section class="sheet hero-sheet" data-theme="#38bdf8">
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <div class="status-pill"><span class="dot"></span> Available for Cloud, DevOps &amp; Security Engineering</div>
+          <h1>Engineering Resilient <span class="gradient-text">Cloud &amp; Zero-Trust</span> Infrastructure.</h1>
+          <p class="subtitle">
+            Microsoft Certified <strong>Azure Developer (AZ-204)</strong> &amp; <strong>AI Engineer (AI-102)</strong>.
+            Designing declarative Terraform infrastructure, active subnet security auditors, and automated telemetry systems.
+          </p>
+          <div class="hero-actions">
+            <a href="#projects" class="btn primary">Explore Systems</a>
+            <a href="https://github.com/Jasvir-D" target="_blank" rel="noopener" class="btn secondary">GitHub (@Jasvir-D) ↗</a>
+          </div>
+        </div>
+
+        <div class="terminal-window" id="terminal-section">
+          <div class="terminal-header">
+            <span class="t-dot red"></span>
+            <span class="t-dot yellow"></span>
+            <span class="t-dot green"></span>
+            <span class="t-title">jasvir@architect-node:~ (Interactive CLI)</span>
+          </div>
+          <div class="terminal-body" id="terminalOutput">
+            <div class="t-line">System initialized. Welcome to Jasvir's interactive architecture shell.</div>
+            <div class="t-line muted">Select a module below or type <span class="cmd">help</span> and press Enter:</div>
+          </div>
+          <div class="quick-cmds">
+            <button class="chip" data-cmd="whoami">whoami</button>
+            <button class="chip" data-cmd="certs">certs</button>
+            <button class="chip" data-cmd="capabilities">capabilities</button>
+            <button class="chip" data-cmd="projects">projects</button>
+            <button class="chip" data-cmd="contact">contact</button>
+            <button class="chip" data-cmd="clear">clear</button>
+          </div>
+          <div class="terminal-input-row">
+            <span class="prompt">$</span>
+            <input type="text" id="terminalInput" placeholder="Run command (e.g., certs, projects)..." autocomplete="off" />
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SHEET 2: CORE ENGINEERING CAPABILITIES (STICKY SCROLL STACK) -->
+    <section class="sheet stack-sheet" id="capabilities" data-theme="#38bdf8">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <span class="eyebrow">DOMAIN EXPERTISE</span>
+            <h2 class="section-title">Core Engineering Capabilities</h2>
+          </div>
+          <input type="text" id="skillSearch" class="search-box" placeholder="Filter stack (e.g., Terraform, ONVIF, SQL)..." />
+        </div>
+
+        <div class="stack-deck" id="capabilitiesDeck">
+          <!-- CAPABILITY 01 -->
+          <article class="stack-card cap-sky" data-theme="#38bdf8" data-keywords="terraform aws vpc iam azure az-204 docker ci cd cloud">
+            <div class="stack-content">
+              <div class="stack-top">
+                <span class="num">01 / INFRASTRUCTURE AS CODE</span>
+                <span class="status-badge sky">Multi-Cloud Ready</span>
+              </div>
+              <h3>Multi-Cloud Provisioning &amp; Automation</h3>
+              <p>
+                Architecting repeatable, least-privilege cloud environments on AWS and Azure using declarative
+                Infrastructure as Code, isolated network topologies, and automated CI/CD release workflows.
+              </p>
+              <div class="tags">
+                <span>Terraform</span><span>AWS VPC / IAM</span><span>Azure AZ-204</span><span>Docker</span><span>GitHub Actions</span>
+              </div>
+            </div>
+            <div class="stack-visual visual-tf">
+              <div class="tf-header">terraform plan -out=prod.tfplan</div>
+              <div class="tf-line add">+ aws_vpc.core_network (10.0.0.0/16)</div>
+              <div class="tf-line add">+ aws_iam_role.least_privilege_exec</div>
+              <div class="tf-line mod">~ azurerm_app_service.api_gateway</div>
+              <div class="tf-footer">Plan: 14 to add, 1 to change, 0 drift detected.</div>
+            </div>
+          </article>
+
+          <!-- CAPABILITY 02 -->
+          <article class="stack-card cap-emerald" data-theme="#10b981" data-keywords="arp mdns onvif rtsp port probing risk scoring security network">
+            <div class="stack-content">
+              <div class="stack-top">
+                <span class="num">02 / NETWORK AUDITING</span>
+                <span class="status-badge emerald">Zero-Trust Triage</span>
+              </div>
+              <h3>Zero-Trust Discovery &amp; Vulnerability Triage</h3>
+              <p>
+                Building active subnet scanners and protocol analyzers that fingerprint connected hardware,
+                uncover rogue cameras or wireless endpoints, and compute real-time risk scores.
+              </p>
+              <div class="tags">
+                <span>ARP / mDNS</span><span>ONVIF / RTSP</span><span>Socket Port Probing</span><span>BLE Detection</span><span>Risk Scoring</span>
+              </div>
+            </div>
+            <div class="stack-visual visual-ports">
+              <div class="port-row safe"><span>PORT 443 / HTTPS</span><span>ENCRYPTED [PASS]</span></div>
+              <div class="port-row safe"><span>PORT 22 / SSH</span><span>KEY-AUTH ONLY [PASS]</span></div>
+              <div class="port-row warn"><span>PORT 554 / RTSP</span><span>UNENCRYPTED STREAM [FLAG]</span></div>
+              <div class="port-row danger"><span>PORT 23 / TELNET</span><span>LEGACY EXPOSED [HIGH RISK]</span></div>
+            </div>
+          </article>
+
+          <!-- CAPABILITY 03 -->
+          <article class="stack-card cap-violet" data-theme="#a855f7" data-keywords="python fastapi azure ai-102 nlp speech microservices api">
+            <div class="stack-content">
+              <div class="stack-top">
+                <span class="num">03 / COGNITIVE SYSTEMS</span>
+                <span class="status-badge violet">Async Microservices</span>
+              </div>
+              <h3>Intelligent APIs &amp; Cognitive Workflows</h3>
+              <p>
+                Developing low-latency Python microservices and Azure AI integrations that automate operational
+                tasks, parse natural-language intents, and execute hands-free desktop workflows.
+              </p>
+              <div class="tags">
+                <span>Python 3</span><span>FastAPI</span><span>Azure AI-102</span><span>NLP / Speech</span><span>REST APIs</span>
+              </div>
+            </div>
+            <div class="stack-visual visual-pipeline">
+              <div class="pipe-node">Speech / JSON Input</div>
+              <div class="pipe-arrow">↓ FastAPI Async Router (14ms)</div>
+              <div class="pipe-node active">Azure AI Intent Engine</div>
+              <div class="pipe-arrow">↓ Action Dispatcher</div>
+              <div class="pipe-node">Automated OS / Cloud Execution</div>
+            </div>
+          </article>
+
+          <!-- CAPABILITY 04 -->
+          <article class="stack-card cap-teal" data-theme="#14b8a6" data-keywords="sql power bi kpi modeling data cleaning analytics">
+            <div class="stack-content">
+              <div class="stack-top">
+                <span class="num">04 / BUSINESS INTELLIGENCE</span>
+                <span class="status-badge teal">Executive KPIs</span>
+              </div>
+              <h3>Decision Analytics &amp; Margin Intelligence</h3>
+              <p>
+                Transforming multi-million-dollar transactional datasets into clean SQL models and executive Power BI
+                dashboards that expose profit leakage and guide pricing strategy.
+              </p>
+              <div class="tags">
+                <span>SQL</span><span>Power BI</span><span>KPI Modeling</span><span>Data Cleaning</span><span>Profitability Analysis</span>
+              </div>
+            </div>
+            <div class="stack-visual visual-kpi">
+              <div class="kpi-box">
+                <span class="kpi-label">Query &amp; Model Accuracy</span>
+                <span class="kpi-val">99.8%</span>
+              </div>
+              <div class="kpi-box">
+                <span class="kpi-label">Margin Leakage Identified</span>
+                <span class="kpi-val alert">~$135K</span>
+              </div>
+              <div class="kpi-bars">
+                <div style="height: 45%"></div>
+                <div style="height: 68%"></div>
+                <div style="height: 92%"></div>
+                <div style="height: 78%"></div>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- SHEET 3: FEATURED ENGINEERING ARCHITECTURE (STICKY SCROLL STACK) -->
+    <section class="sheet stack-sheet alt-sheet" id="projects" data-theme="#10b981">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <span class="eyebrow">SYSTEMS &amp; DEPLOYMENTS</span>
+            <h2 class="section-title">Featured Engineering Architecture</h2>
+          </div>
+          <div class="filter-tabs">
+            <button class="tab active" data-filter="all">All Systems</button>
+            <button class="tab" data-filter="security">Security</button>
+            <button class="tab" data-filter="cloud">Cloud &amp; AI</button>
+            <button class="tab" data-filter="data">Data &amp; BI</button>
+          </div>
+        </div>
+
+        <div class="stack-deck" id="projectsDeck">
+          <!-- PROJECT 01: SECURITY CHECKUP -->
+          <article class="stack-card proj-emerald" data-category="security" data-project="security-checkup" data-theme="#10b981">
+            <div class="stack-content">
+              <div class="stack-top">
+                <span class="num">SYSTEM 01 / NETWORK SECURITY</span>
+                <a href="https://github.com/Jasvir-D/security-checkup" target="_blank" rel="noopener" class="repo-link">GitHub Repo ↗</a>
+              </div>
+              <h3>Security Checkup Tool</h3>
+              <p>
+                Hybrid local-agent network auditor built with Python &amp; FastAPI. Performs active subnet sweeps,
+                detects hidden ONVIF/RTSP cameras, flags rogue Wi-Fi twins, and scores open-port exposure.
+              </p>
+              <div class="tags">
+                <span>Python</span><span>FastAPI</span><span>ARP / mDNS / ONVIF</span><span>BLE Trackers</span><span>Risk Scoring</span>
+              </div>
+              <button class="inspect-btn">Inspect System Architecture →</button>
+            </div>
+            <div class="stack-visual visual-radar">
+              <div class="radar-circle">
+                <div class="radar-sweep"></div>
+                <div class="blip b1" title="ONVIF Camera Detected"></div>
+                <div class="blip b2" title="Open Port 23 Flagged"></div>
+              </div>
+              <div class="radar-caption">SUBNET SCAN ACTIVE • 127.0.0.1 AGENT</div>
+            </div>
+          </article>
+
+          <!-- PROJECT 02: OVERWATCH -->
+          <article class="stack-card proj-amber" data-category="security" data-project="overwatch" data-theme="#f59e0b">
+            <div class="stack-content">
+              <div class="stack-top">
+                <span class="num">SYSTEM 02 / OBSERVABILITY &amp; OPS</span>
+                <a href="https://github.com/Jasvir-D" target="_blank" rel="noopener" class="repo-link">GitHub Profile ↗</a>
+              </div>
+              <h3>Overwatch Telemetry</h3>
+              <p>
+                Real-time infrastructure and network monitoring platform engineered to track live host metrics,
+                surface behavioral anomalies, and trigger automated operational alerts.
+              </p>
+              <div class="tags">
+                <span>Python</span><span>Live Telemetry</span><span>Anomaly Detection</span><span>Automated Alerting</span>
+              </div>
+              <button class="inspect-btn">Inspect System Architecture →</button>
+            </div>
+            <div class="stack-visual visual-pulse">
+              <div class="pulse-metrics">
+                <div><span>UPTIME</span><strong>99.98%</strong></div>
+                <div><span>LATENCY</span><strong>11.4ms</strong></div>
+              </div>
+              <svg class="wave-svg" viewBox="0 0 260 70" fill="none">
+                <polyline points="0,45 45,45 60,15 75,60 90,32 110,45 160,45 175,10 190,58 205,35 260,35" stroke="#f59e0b" stroke-width="3" />
+              </svg>
+            </div>
+          </article>
+
+          <!-- PROJECT 03: AWS TERRAFORM -->
+          <article class="stack-card proj-sky" data-category="cloud" data-project="terraform" data-theme="#38bdf8">
+            <div class="stack-content">
+              <div class="stack-top">
+                <span class="num">SYSTEM 03 / INFRASTRUCTURE AS CODE</span>
+                <a href="https://github.com/Jasvir-D/Terraform" target="_blank" rel="noopener" class="repo-link">GitHub Repo ↗</a>
+              </div>
+              <h3>AWS Cloud Automation</h3>
+              <p>
+                Declarative Terraform modules provisioning isolated multi-tier VPC networks, hardened EC2 compute,
+                versioned S3 storage buckets, and least-privilege IAM security policies.
+              </p>
+              <div class="tags">
+                <span>Terraform</span><span>AWS</span><span>VPC Architecture</span><span>EC2 &amp; S3</span><span>IAM Security</span>
+              </div>
+              <button class="inspect-btn">Inspect System Architecture →</button>
+            </div>
+            <div class="stack-visual visual-vpc">
+              <div class="vpc-box">
+                <span class="vpc-label">AWS VPC (10.0.0.0/16)</span>
+                <div class="subnet-row">
+                  <div class="subnet">Public Subnet<br><small>ALB / Bastion</small></div>
+                  <div class="subnet">Private Subnet<br><small>EC2 + IAM Role</small></div>
+                </div>
+                <div class="s3-bar">S3 Encrypted Storage + State Lock</div>
+              </div>
+            </div>
+          </article>
+
+          <!-- PROJECT 04: JARVIS -->
+          <article class="stack-card proj-violet" data-category="cloud" data-project="jarvis" data-theme="#a855f7">
+            <div class="stack-content">
+              <div class="stack-top">
+                <span class="num">SYSTEM 04 / AI &amp; VOICE AUTOMATION</span>
+                <a href="https://github.com/Jasvir-D/jarvis-voice-assistant" target="_blank" rel="noopener" class="repo-link">GitHub Repo ↗</a>
+              </div>
+              <h3>Jarvis Voice Assistant</h3>
+              <p>
+                Natural-language voice automation engine built in Python to recognize spoken commands, route user
+                intents, and execute OS workflows and web queries hands-free.
+              </p>
+              <div class="tags">
+                <span>Python</span><span>Speech Recognition</span><span>Intent Routing</span><span>OS Automation</span>
+              </div>
+              <button class="inspect-btn">Inspect System Architecture →</button>
+            </div>
+            <div class="stack-visual visual-eq">
+              <div class="eq-bars">
+                <span></span><span></span><span></span><span></span><span></span><span></span><span></span>
+              </div>
+              <div class="radar-caption">VOICE INTENT ENGINE • LISTENING</div>
+            </div>
+          </article>
+
+          <!-- PROJECT 05: SUPERSTORE -->
+          <article class="stack-card proj-teal" data-category="data" data-project="superstore" data-theme="#14b8a6">
+            <div class="stack-content">
+              <div class="stack-top">
+                <span class="num">SYSTEM 05 / ENTERPRISE BI &amp; SQL</span>
+                <a href="https://github.com/Jasvir-D/superstore-sales-dashboard" target="_blank" rel="noopener" class="repo-link">GitHub Repo ↗</a>
+              </div>
+              <h3>Superstore Sales Intelligence</h3>
+              <p>
+                End-to-end SQL and Power BI analysis across $2.3M in retail sales data, pinpointing ~$135K in
+                discount-driven margin erosion across underperforming regional product lines.
+              </p>
+              <div class="tags">
+                <span>SQL</span><span>Power BI</span><span>KPI Modeling</span><span>Margin Analysis</span>
+              </div>
+              <button class="inspect-btn">Inspect System Architecture →</button>
+            </div>
+            <div class="stack-visual visual-bi">
+              <div class="bi-stat">
+                <span>Analyzed Volume</span>
+                <strong>$2.30M</strong>
+              </div>
+              <div class="bi-stat loss">
+                <span>Discount Leakage Found</span>
+                <strong>-$135K</strong>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- SHEET 4: CREDENTIALS & EXPERIENCE -->
+    <section class="sheet cred-sheet" id="credentials" data-theme="#fbbf24">
+      <div class="container">
+        <span class="eyebrow">VERIFIED CREDENTIALS</span>
+        <h2 class="section-title">Certifications &amp; Industry Experience</h2>
+        <div class="cred-grid">
+          <div class="cred-card">
+            <span class="badge-gold">Microsoft Certified</span>
+            <h3>Azure Developer Associate (AZ-204)</h3>
+            <p>Certified in designing, building, testing, and maintaining cloud applications and serverless APIs on Microsoft Azure.</p>
+          </div>
+          <div class="cred-card">
+            <span class="badge-gold">Microsoft Certified</span>
+            <h3>Azure AI Engineer Associate (AI-102)</h3>
+            <p>Certified in architecting end-to-end Azure AI, natural language processing, and cognitive automation solutions.</p>
+          </div>
+          <div class="cred-card">
+            <span class="badge-blue">Cloud &amp; DevOps Internship</span>
+            <h3>upGrad — Cloud &amp; DevOps Engineer Intern</h3>
+            <p>Provisioned modular AWS infrastructure with Terraform, built automated CI/CD pipelines, and enforced IAM least-privilege controls.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer" id="contact">
+    <div class="container">
+      <h2>Initiate a Conversation</h2>
+      <p>Open to Cloud Engineering, DevOps, Network Security, and Software Architecture roles.</p>
+      <div class="footer-btns">
+        <a href="mailto:developerkid99@gmail.com" class="btn primary">developerkid99@gmail.com</a>
+        <a href="https://github.com/Jasvir-D" target="_blank" rel="noopener" class="btn secondary">GitHub (@Jasvir-D) ↗</a>
+      </div>
+      <p class="copy">© 2026 Jasvir Singh • Cloud &amp; Security Architecture Portfolio</p>
+    </div>
+  </footer>
+
+  <!-- ARCHITECTURE INSPECTION MODAL -->
+  <div class="modal-backdrop" id="projectModal">
+    <div class="modal-box">
+      <button class="close-modal" id="closeModal">✕</button>
+      <span class="eyebrow" id="modalCategory">Category</span>
+      <h3 id="modalTitle">Project Title</h3>
+      <p id="modalDesc">Project description.</p>
+      <div class="modal-section">
+        <h4>Architecture &amp; Engineering Highlights</h4>
+        <ul id="modalHighlights"></ul>
+      </div>
+      <a href="#" target="_blank" rel="noopener" id="modalLink" class="btn primary">Inspect Repository on GitHub ↗</a>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
