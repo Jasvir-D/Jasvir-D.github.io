@@ -14,12 +14,14 @@
       <span class="brand-name">JASVIR SINGH</span>
       <span class="brand-role">Cloud &amp; Security Architect</span>
     </div>
-    <nav>
+    <button class="menu-btn" id="menuBtn" aria-label="Menu" aria-expanded="false">☰</button>
+    <nav id="siteNav">
       <a href="#terminal-section">CLI Shell</a>
       <a href="#capabilities">Capabilities</a>
       <a href="#projects">Architecture</a>
       <a href="#credentials">Credentials</a>
       <a href="#contact" class="btn-nav">Connect</a>
+      <button class="theme-btn" id="themeBtn" aria-label="Switch light or dark mode">☀️</button>
     </nav>
   </header>
 
@@ -57,6 +59,8 @@
             <button class="chip" data-cmd="capabilities">capabilities</button>
             <button class="chip" data-cmd="projects">projects</button>
             <button class="chip" data-cmd="contact">contact</button>
+            <button class="chip" data-cmd="open portalkit">open portalkit</button>
+            <button class="chip" data-cmd="theme">theme</button>
             <button class="chip" data-cmd="clear">clear</button>
           </div>
           <div class="terminal-input-row">
@@ -146,7 +150,7 @@
             </div>
             <div class="stack-visual visual-pipeline">
               <div class="pipe-node">Speech / JSON Input</div>
-              <div class="pipe-arrow">↓ FastAPI Async Router (14ms)</div>
+              <div class="pipe-arrow">↓ FastAPI Async Router (14ms, sample data)</div>
               <div class="pipe-node active">Azure AI Intent Engine</div>
               <div class="pipe-arrow">↓ Action Dispatcher</div>
               <div class="pipe-node">Automated OS / Cloud Execution</div>
@@ -171,7 +175,7 @@
             </div>
             <div class="stack-visual visual-kpi">
               <div class="kpi-box">
-                <span class="kpi-label">Query &amp; Model Accuracy</span>
+                <span class="kpi-label">Query &amp; Model Accuracy (sample data)</span>
                 <span class="kpi-val">99.8%</span>
               </div>
               <div class="kpi-box">
@@ -253,8 +257,8 @@
             </div>
             <div class="stack-visual visual-pulse">
               <div class="pulse-metrics">
-                <div><span>UPTIME</span><strong>99.98%</strong></div>
-                <div><span>LATENCY</span><strong>11.4ms</strong></div>
+                <div><span>UPTIME (SAMPLE DATA)</span><strong>99.98%</strong></div>
+                <div><span>LATENCY (SAMPLE DATA)</span><strong>11.4ms</strong></div>
               </div>
               <svg class="wave-svg" viewBox="0 0 260 70" fill="none">
                 <polyline points="0,45 45,45 60,15 75,60 90,32 110,45 160,45 175,10 190,58 205,35 260,35" stroke="#f59e0b" stroke-width="3" />

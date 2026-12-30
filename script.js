@@ -91,7 +91,7 @@ const terminalOutput = document.getElementById("terminalOutput");
 const terminalInput = document.getElementById("terminalInput");
 
 const commands = {
-  help: "Modules: <span class='cmd'>whoami</span>, <span class='cmd'>certs</span>, <span class='cmd'>capabilities</span>, <span class='cmd'>projects</span>, <span class='cmd'>contact</span>, <span class='cmd'>clear</span>",
+  help: "Modules: <span class='cmd'>whoami</span>, <span class='cmd'>certs</span>, <span class='cmd'>capabilities</span>, <span class='cmd'>projects</span>, <span class='cmd'>contact</span>, <span class='cmd'>open &lt;project&gt;</span> (security, overwatch, terraform, jarvis, superstore, portalkit), <span class='cmd'>theme</span>, <span class='cmd'>clear</span>",
   whoami: "Jasvir Singh — Cloud & Security Architect | Certified Azure Developer (AZ-204) & AI Engineer (AI-102).",
   certs: "• Microsoft Certified: Azure Developer Associate (AZ-204)<br>• Microsoft Certified: Azure AI Engineer Associate (AI-102)<br>• Cloud & DevOps Internship — upGrad",
   capabilities: "01 Multi-Cloud Terraform IaC | 02 Zero-Trust Network Auditing | 03 FastAPI & Azure AI | 04 Executive BI & SQL",
@@ -114,7 +114,7 @@ function runCommand(rawCmd) {
 
   const respLine = document.createElement("div");
   respLine.className = "t-line muted";
-  respLine.innerHTML = commands[cmd] || `Unknown command '${cmd}'. Type <span class='cmd'>help</span>.`;
+  respLine.innerHTML = runAction(cmd) || commands[cmd] || `Unknown command '${cmd}'. Type <span class='cmd'>help</span>.`;
   terminalOutput.appendChild(respLine);
   terminalOutput.scrollTop = terminalOutput.scrollHeight;
 }
@@ -243,3 +243,94 @@ document.getElementById("closeModal").addEventListener("click", () => modal.clas
 modal.addEventListener("click", (e) => {
   if (e.target === modal) modal.classList.remove("open");
 });
+
+// 6. THEME, MOBILE MENU AND TERMINAL ACTIONS
+const themeBtn = document.getElementById("themeBtn");
+function setTheme(mode) {
+  document.documentElement.dataset.mode = mode;
+  themeBtn.textContent = mode === "light" ? "🌙" : "☀️";
+  try { localStorage.setItem("mode", mode); } catch (e) {}
+}
+function toggleTheme() {
+  setTheme(document.documentElement.dataset.mode === "light" ? "dark" : "light");
+}
+themeBtn.addEventListener("click", toggleTheme);
+let savedMode = "dark";
+try { savedMode = localStorage.getItem("mode") || "dark"; } catch (e) {}
+setTheme(savedMode);
+
+const menuBtn = document.getElementById("menuBtn");
+const siteNav = document.getElementById("siteNav");
+menuBtn.addEventListener("click", () => {
+  menuBtn.setAttribute("aria-expanded", siteNav.classList.toggle("open"));
+});
+siteNav.querySelectorAll("a").forEach((a) =>
+  a.addEventListener("click", () => {
+    siteNav.classList.remove("open");
+    menuBtn.setAttribute("aria-expanded", "false");
+  })
+);
+
+function runAction(cmd) {
+  if (cmd === "theme") {
+    toggleTheme();
+    return "Theme switched.";
+  }
+  if (!cmd.startsWith("open ")) return "";
+  let key = cmd.slice(5).trim();
+  if (key === "security") key = "security-checkup";
+  if (!Object.prototype.hasOwnProperty.call(projectDetails, key)) return "";
+  document.querySelector(`#projectsDeck [data-project="${key}"] .inspect-btn`).click();
+  return `Opening ${projectDetails[key].title}...`;
+}
+
+document.addEventListener("keydown", (e) => {
+  if (e.key === "Escape") modal.classList.remove("open");
+});
+
+// 7. SCROLL REVEAL, COUNT-UP AND CARD TILT
+const calm = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+function countUp(el) {
+  const original = el.textContent;
+  const match = original.match(/\d+(\.\d+)?/);
+  if (!match || match[0] === "0") return;
+  const target = parseFloat(match[0]);
+  const decimals = (match[0].split(".")[1] || "").length;
+  const start = performance.now();
+  (function step(now) {
+    const t = Math.min(Math.max((now - start) / 1100, 0), 1);
+    el.textContent = t < 1 ? original.replace(match[0], (target * (1 - Math.pow(1 - t, 3))).toFixed(decimals)) : original;
+    if (t < 1) requestAnimationFrame(step);
+  })(start);
+}
+
+if (!calm && "IntersectionObserver" in window) {
+  const reveal = new IntersectionObserver(
+    (entries) => {
+      entries.forEach((entry) => {
+        if (!entry.isIntersecting) return;
+        entry.target.classList.add("shown");
+        entry.target.querySelectorAll(".bi-stat strong, .kpi-val, .pulse-metrics strong").forEach(countUp);
+        reveal.unobserve(entry.target);
+      });
+    },
+    { threshold: 0.15 }
+  );
+  document.querySelectorAll(".stack-card, .cred-card, .section-header").forEach((el) => {
+    el.classList.add("reveal");
+    reveal.observe(el);
+  });
+
+  if (window.matchMedia("(hover: hover) and (min-width: 901px)").matches) {
+    document.querySelectorAll(".stack-card").forEach((card) => {
+      card.addEventListener("mousemove", (e) => {
+        const r = card.getBoundingClientRect();
+        const x = (e.clientX - r.left) / r.width - 0.5;
+        const y = (e.clientY - r.top) / r.height - 0.5;
+        card.style.transform = `perspective(1400px) rotateX(${-y * 2.5}deg) rotateY(${x * 2.5}deg)`;
+      });
+      card.addEventListener("mouseleave", () => (card.style.transform = ""));
+    });
+  }
+}
