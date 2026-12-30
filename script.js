@@ -95,7 +95,7 @@ const commands = {
   whoami: "Jasvir Singh — Cloud & Security Architect | Certified Azure Developer (AZ-204) & AI Engineer (AI-102).",
   certs: "• Microsoft Certified: Azure Developer Associate (AZ-204)<br>• Microsoft Certified: Azure AI Engineer Associate (AI-102)<br>• Cloud & DevOps Internship — upGrad",
   capabilities: "01 Multi-Cloud Terraform IaC | 02 Zero-Trust Network Auditing | 03 FastAPI & Azure AI | 04 Executive BI & SQL",
-  projects: "1. Security Checkup Tool<br>2. Overwatch Telemetry<br>3. AWS Cloud Automation (Terraform)<br>4. Jarvis Voice Assistant<br>5. Superstore Sales Intelligence ($2.3M)",
+  projects: "1. Security Checkup Tool<br>2. Overwatch Telemetry<br>3. AWS Cloud Automation (Terraform)<br>4. Jarvis Voice Assistant<br>5. Superstore Sales Intelligence ($2.3M)<br>6. PortalKit Studio",
   contact: "Email: developerkid99@gmail.com | GitHub: https://github.com/Jasvir-D",
 };
 
@@ -211,6 +211,17 @@ const projectDetails = {
       "Built interactive executive KPI dashboards for actionable pricing adjustments.",
     ],
     link: "https://github.com/Jasvir-D/superstore-sales-dashboard",
+  },
+  portalkit: {
+    category: "Privacy-First Web Tools",
+    title: "PortalKit Studio",
+    desc: "Browser-based toolkit that helps people meet document portal rules without uploading their files.",
+    highlights: [
+      "16 tools for visa, exam, ID and PDF tasks.",
+      "Processing runs on the user's device with HTML5 Canvas, pdf-lib, pdf.js and JSZip.",
+      "Installable, offline-capable PWA deployed on Cloudflare Workers.",
+    ],
+    link: "https://github.com/Jasvir-D/portalkit-showcase",
   },
 };
 

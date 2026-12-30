@@ -307,12 +307,14 @@ nav a:hover { color: var(--text); }
 .stack-card:nth-child(3) { top: 124px; }
 .stack-card:nth-child(4) { top: 140px; }
 .stack-card:nth-child(5) { top: 156px; }
+.stack-card:nth-child(6) { top: 172px; }
 
 .cap-sky, .proj-sky { border-top: 3px solid #38bdf8; }
 .cap-emerald, .proj-emerald { border-top: 3px solid #10b981; }
 .cap-violet, .proj-violet { border-top: 3px solid #a855f7; }
 .cap-teal, .proj-teal { border-top: 3px solid #14b8a6; }
 .proj-amber { border-top: 3px solid #f59e0b; }
+.proj-rose { border-top: 3px solid #f43f5e; }
 
 .stack-top {
   display: flex;
